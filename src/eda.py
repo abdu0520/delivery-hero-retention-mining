@@ -12,7 +12,7 @@ def run_eda(data_path: str = "data/processed/delivery_hero_clean.csv") -> None:
     print("--- Summary Statistics by Churn Status ---")
     print(df.groupby("churned")[["order_count", "avg_order_value", "delay_ratio", "days_since_last_order", "delivery_rating"]].mean().round(2))
 
-    # Figure 1: Churn Class Balance & Delivery Delay Impact
+    # Figure 1: Churn Class Balance and Delivery Delay Impact
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
     churn_counts = df["churned"].value_counts(normalize=True) * 100
@@ -32,7 +32,7 @@ def run_eda(data_path: str = "data/processed/delivery_hero_clean.csv") -> None:
     plt.savefig("reports/figures/01_churn_and_delay.png", dpi=300)
     plt.close()
 
-    # Figure 2: Recency & Rating Effects
+    # Figure 2: Recency and Rating Effects
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
     sns.kdeplot(data=df, x="days_since_last_order", hue="churned", fill=True, palette=["#2b5c8f", "#d95f02"], ax=axes[0])

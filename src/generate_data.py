@@ -59,7 +59,7 @@ def generate_dataset(n_customers: int = 10000, seed: int = 42) -> None:
         "churned": churned,
     })
 
-    # Inject ~5% missing ratings & 15 extreme outliers for preprocessing demonstration
+    # Inject ~5% missing ratings and 15 extreme outliers for preprocessing demonstration
     missing_idx = np.random.choice(df.index, size=int(0.05 * n_customers), replace=False)
     df.loc[missing_idx, "delivery_rating"] = np.nan
     outlier_idx = np.random.choice(df.index, size=15, replace=False)
